@@ -30,4 +30,6 @@ Muốn thay giọng, chỉ cần thu lại đúng câu và ghi đè file cùng t
 Câu `goi-*` chỉ phát trên máy của người giữ vai đó. Game không báo cho cả phòng biết đang đến lượt vai nào,
 nên đọc to cho mọi người sẽ làm lộ vai nào đã bị loại.
 
-Giọng đọc tạo bằng MiniMax speech-2.8-hd, giọng `English_expressive_narrator`, `language_boost` là Vietnamese, tốc độ 0.95 (riêng `dem-1` là 0.9).
+Giọng đọc tạo miễn phí tại Google AI Studio (https://aistudio.google.com/generate-speech, không gắn API key):
+model Gemini 3.8 Flash TTS, giọng Charon, phong cách "Native Vietnamese storyteller, deep, mysterious, slow and dramatic".
+Cả 21 câu được đọc trong một lần, cách nhau bằng `<long pause>`, rồi cắt ra từng file.
