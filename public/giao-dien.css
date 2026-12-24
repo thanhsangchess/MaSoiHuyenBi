@@ -53,7 +53,6 @@ p{margin:0}
 .card-face{display:flex;flex-direction:column;color:var(--ink)}
 .card-art{flex:1;min-height:0;border-radius:8px 8px 0 0;overflow:hidden;background:var(--teal);display:grid;place-items:center}
 .card-art img{object-position:50% 18%}
-.role-art-fallback{font-size:96px}
 .card-text{padding:12px 10px 8px;text-align:center}
 .card-text h2{font-size:44px;font-weight:700}
 .side-wolf h2{color:var(--berry)}
@@ -79,23 +78,25 @@ p{margin:0}
 .turn-banner strong{display:block;font:600 23px/1.1 var(--title)}
 .turn-banner small{font-size:16px;line-height:1.25;display:block}
 .turn-emblem{flex:none;width:46px;height:58px;border-radius:5px;overflow:hidden;border:2px solid var(--bone);background:var(--teal);display:grid;place-items:center}
-.turn-emblem img{width:150%;margin-left:-25%;margin-top:-16%;display:block;align-self:start}.turn-emblem .role-art-fallback{font-size:28px}
+.turn-emblem img{width:150%;margin-left:-25%;margin-top:-16%;display:block;align-self:start}
+.village-board.panel{background:none;padding:0;margin:0}
 .village-board .heading,.village-board>.hint{display:none}
+.village-vote-announcement{background:var(--bone);color:var(--ink);font-weight:700;border-radius:8px;padding:10px 12px;margin-bottom:12px;text-align:center}
 .gridplayers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
 .player{position:relative;border:0;background:none;padding:0;min-width:0;text-align:center;display:block;color:var(--bone)}
-.player .avatar{position:relative;aspect-ratio:1/1.080;border-radius:50% 50% 5px 5px/42% 42% 5px 5px;overflow:hidden;border:4px solid var(--teal);background:radial-gradient(circle at 50% 60%,#f7cf7d,var(--amber) 75%)}
+.player .avatar{position:relative;aspect-ratio:1/1.080;border-radius:50% 50% 5px 5px/42% 42% 5px 5px;overflow:hidden;border:4px solid var(--teal);background:radial-gradient(circle at 50% 55%,#fbe3ac,#f0b95a 70%)}
 .player .avatar::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 14px rgba(94,45,6,.55);border-radius:inherit}
-.character-portrait{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;padding-top:8%}
+.character-portrait{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block;padding-top:5%}
 .player-visible-name{display:block;font-size:17px;line-height:1.15;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player small{display:block;font-size:14px;line-height:1.1;color:var(--fog)}
 .player-number{position:absolute;z-index:2;left:-2px;top:-2px;min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:var(--fog);font-size:14px;font-weight:700;line-height:22px}
 .player.me .avatar{border-color:var(--bone)}
 .wolf-teammate .avatar{border-color:var(--berry)}
-.wolf-mate-mark{position:absolute;z-index:2;left:4px;right:4px;top:calc(100% - 62px);background:var(--berry);color:#fbeee0;font-size:13px;font-weight:700;border-radius:3px;line-height:18px}
+.wolf-mate-mark{position:absolute;z-index:2;left:4px;right:4px;bottom:46px;background:var(--berry);color:#fbeee0;font-size:13px;font-weight:700;border-radius:3px;line-height:18px}
 .will-book-btn{position:absolute;z-index:3;right:-4px;top:-4px;width:28px;height:28px;border-radius:50%;background:var(--bone);display:grid;place-items:center;font-size:14px;cursor:pointer}
 .vote-prompt{display:none}
 .player.selected .avatar{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber),0 0 22px rgba(232,163,61,.6)}
-.player.selected .vote-prompt{display:block;position:absolute;z-index:2;left:0;right:0;top:calc(100% - 62px);margin:auto;width:max-content;background:var(--amber);color:var(--ink);font-size:13px;font-weight:700;border-radius:3px;padding:0 8px;line-height:18px}
+.player.selected .vote-prompt{display:block;position:absolute;z-index:2;left:0;right:0;bottom:46px;margin:auto;width:max-content;background:var(--amber);color:var(--ink);font-size:13px;font-weight:700;border-radius:3px;padding:0 8px;line-height:18px}
 .player.eliminated .avatar{background:var(--pine);filter:grayscale(1) brightness(.5)}
 .vote-numbers{position:absolute;z-index:3;right:-4px;top:22px;background:var(--bone);color:var(--berry);font-size:13px;font-weight:700;border-radius:3px;padding:0 5px}
 .wolf-team-strip,.village-role-strip{display:none}
@@ -111,14 +112,148 @@ p{margin:0}
 .role-confirm:disabled{background:var(--teal);color:var(--fog)}
 .role-action-note{text-align:center;font-size:15px;color:var(--fog)}
 .game-exit-button{justify-self:center;border:0;background:none;color:var(--fog);text-decoration:underline;min-height:44px}
-.sound-panel{display:none}
-#toast{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:80px;background:var(--bone);color:var(--ink);padding:10px 16px;border-radius:6px;font-weight:700}#toast:empty,#toast:not(.show){display:none}
+#toast{position:fixed;z-index:20;left:50%;transform:translateX(-50%);top:14px;width:max-content;max-width:calc(100vw - 28px);box-shadow:0 8px 24px rgba(0,0,0,.45);background:var(--bone);color:var(--ink);padding:10px 16px;border-radius:6px;font-weight:700}#toast:empty,#toast:not(.show){display:none}
+
+/* Đầu trang và khung chung */
+.top{display:flex;align-items:center;gap:12px;min-height:64px;position:relative}
+.top h1{font-size:32px;flex:1}.top .net{position:static}
+.iconbtn{width:44px;height:44px;border:0;border-radius:50%;background:var(--teal);font-size:20px}
+.panel{background:var(--pine);border-radius:10px;padding:16px;margin-bottom:12px}
+.panel h3{font-size:26px;margin-bottom:10px}
+.heading,.row{display:flex;align-items:center;gap:10px}.heading{justify-content:space-between}.between{justify-content:space-between}
+.heading h3{margin:0}.heading{margin-bottom:12px}
+.badge,.pill,.muted,.hint{color:var(--fog)}
+.hint{font-size:16px}.divider{border:0;border-top:2px solid var(--teal);margin:16px 0}
+.panel>.btn.full{margin-top:16px}
+.stack{display:grid;gap:10px}.grow{flex:1;min-width:0}
+.field{margin-bottom:14px}.field label{display:block;font-weight:700;margin-bottom:5px}
+input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;min-height:50px;border:2px solid var(--mist);border-radius:6px;background:var(--ink);color:var(--bone);padding:8px 12px;font-size:18px}
+input::placeholder,textarea::placeholder{color:#7f9d95}
+input:disabled{border-color:var(--teal);color:var(--fog)}
+input[type=checkbox]{accent-color:var(--amber);flex:none}input[type=range]{accent-color:var(--amber)}
+.app-rooms h2{font-size:28px}.app-rooms .between{margin-bottom:10px}
+.listrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:2px solid var(--teal)}.listrow:last-child{border:0}
+.listrow strong,.listrow small{display:block}.listrow small{font-size:15px}
+.empty{text-align:center;padding:26px 8px;color:var(--fog)}.empty .btn{margin-top:12px}
+.page-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}
+
+/* Hướng dẫn */
+.guide{display:grid;justify-items:center}
+.guide .card{width:min(320px,82vw,50dvh);aspect-ratio:300/500}
+.guide-rules{width:100%;display:grid;gap:12px;margin:0}.guide-rules h2{font-size:36px}
+.guide-fan{display:flex;justify-content:center;padding:18px 0 8px}
+.guide-fan img{width:32%;border:4px solid var(--bone);border-radius:8px;transform:rotate(-7deg) translateY(8px);margin:0 -8px}
+.guide-fan img:nth-child(2){transform:none;z-index:1}.guide-fan img:nth-child(3){transform:rotate(7deg) translateY(8px)}
+
+/* Phòng chờ */
+.lobby-room-info{grid-template-columns:1fr auto auto;gap:12px;align-items:center;margin-bottom:8px}
+.lobby-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--teal);margin-bottom:14px}
+.lobby-tabs button{border:0;background:none;min-height:44px;color:var(--fog);font-weight:700;border-bottom:3px solid transparent;margin-bottom:-2px}
+.lobby-tabs .active{color:var(--amber);border-color:var(--amber)}
+.kickbtn{border:0;background:none;color:var(--berry-l);font-size:15px;text-decoration:underline;min-height:32px;padding:0 6px}
+.avatar-picker{margin:4px 0 16px}.avatar-picker h3{font-size:24px;margin-bottom:8px}
+.avatar-options{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.avatar-option{border:3px solid var(--teal);border-radius:6px;padding:4px 0 0;overflow:hidden;background:radial-gradient(circle at 50% 55%,#fbe3ac,#f0b95a 70%)}
+.avatar-option img{display:block;width:100%}
+.avatar-option.active{border-color:var(--bone);box-shadow:0 0 0 3px var(--amber)}
+.mini-card{display:block;width:40px;height:56px;border:2px solid var(--bone);border-radius:5px;overflow:hidden;flex:none}
+.mini-card img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.role-count-grid{display:grid;gap:8px;margin:12px 0}.role-count{display:flex;align-items:center;gap:12px;font-size:18px}.role-count strong{margin-left:auto;color:var(--amber)}
+
+/* Trò chuyện */
+.chat{max-height:300px;min-height:120px;overflow:auto;display:grid;align-content:start;gap:7px}
+.message{overflow-wrap:anywhere}.message.system{color:var(--fog);font-size:16px}.message strong{color:var(--amber)}
+.composer{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}.composer .btn{min-height:50px;background:var(--amber);color:var(--ink)}
+
+/* Ban ngày: trời hửng, cửa sổ tắt đèn */
+body.is-day{background:linear-gradient(#5d8a83,#2c5654 320px,#1c4142 700px) no-repeat #1c4142;min-height:100dvh}
+.is-day{--teal:#17383a;--fog:#c4dad1}
+.is-day .player .avatar{background:linear-gradient(#e9efdf,#b9d2c4);border-color:var(--bone)}
+.is-day .player .avatar::after{box-shadow:inset 0 0 10px rgba(20,60,58,.3)}
+.is-day .player.me .avatar{border-color:var(--amber)}
+.is-day .wolf-teammate .avatar{border-color:var(--berry)}
+.is-day .clock{color:#ffd68a}
+.is-day .player.eliminated .avatar{background:var(--pine)}
+
+/* Hành động */
+.role-potions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.role-potions button{min-height:52px;border:0;border-radius:6px;background:var(--teal);font-weight:700;padding:6px}
+.role-potions .active{background:var(--bone);color:var(--ink)}.role-potions :disabled{opacity:.45}
+.role-witch .role-action-instruction{display:block;color:var(--fog);text-align:center}
+.role-wait{text-align:center;padding:14px;color:var(--fog)}.role-wait h3{font-size:24px;color:var(--bone)}
+.role-witch-info{text-align:center;font-weight:700}
+.role-tab{display:grid;justify-items:center;gap:12px}
+.role-tab .card{display:grid;grid-template-columns:38% 1fr;width:100%;border-width:5px;box-shadow:none}
+.role-tab .card-art{border-radius:8px;aspect-ratio:3/4}.role-tab .card-text{text-align:left;padding:6px 10px 6px 14px;align-self:center}.role-tab h2{font-size:34px}.role-tab .card-text p{font-size:17px}
+.seer-result-notice{background:#6b4a6e;color:#fbeee0;border-radius:8px;padding:10px 14px}.seer-result-notice strong{display:block}
+
+/* Xét xử */
+.lynch-panel{margin:0;text-align:center}.lynch-panel h3{font-size:28px}
+.lynch-vote-layout{display:grid;grid-template-columns:1fr 110px 1fr;gap:12px;align-items:end}
+.lynch-vote-count{font:700 46px/1 var(--title);margin-bottom:8px}
+.lynch-vote-avatar{height:112px;border-radius:50% 50% 5px 5px/42% 42% 5px 5px;overflow:hidden;border:4px solid var(--berry);background:linear-gradient(#e9efdf,#b9d2c4)}
+.lynch-vote-name{font-weight:700;margin-top:4px}
+.lynch-choice{display:grid;place-items:center;width:100%;min-height:52px;border:0;border-radius:6px;font-weight:700;font-size:18px;background:var(--mist);color:#fff}
+.lynch-kill{background:var(--berry)}.lynch-choice.active{box-shadow:0 0 0 3px var(--amber)}.lynch-choice.readonly{opacity:.6}
+.lynch-vote-footnote{margin-top:12px;font-size:16px;color:var(--fog)}
+
+/* Hộp thoại, thư tình, âm thanh */
+.elimination-overlay,.will-modal-overlay{position:fixed;inset:0;z-index:15;background:rgba(5,14,15,.82);display:grid;place-items:center;padding:18px}
+.elimination-dialog,.will-modal{width:min(420px,100%);background:var(--bone);color:var(--ink);border-radius:12px;padding:22px;display:grid;gap:12px}
+.elimination-dialog{text-align:center}.elimination-dialog h2{font-size:36px;color:var(--berry)}
+.elimination-dialog .muted,.will-modal .muted{color:#48605d}
+.will-modal h3{font-size:26px}.will-modal textarea{background:#fff9ea;color:var(--ink)}
+.will-modal .btn.ghost{color:var(--ink)}
+.will-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.love-floating{position:fixed;z-index:10;right:14px;bottom:18px;display:grid;justify-items:end;gap:8px}
+.love-bubble{order:2;width:54px;height:54px;border:0;border-radius:50%;background:var(--bone);font-size:24px;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.love-unread{position:absolute;right:-3px;top:-3px;background:var(--berry);color:#fff;font-size:14px;font-weight:700;border-radius:11px;min-width:22px;line-height:22px}
+.love-panel{width:min(360px,calc(100vw - 28px));box-shadow:0 10px 40px rgba(0,0,0,.6);margin:0}
+.love-log{max-height:200px;overflow:auto;display:grid;gap:8px;margin-top:10px}.love-message{background:var(--teal);border-radius:6px;padding:6px 10px;justify-self:start}.love-message.mine{justify-self:end;background:var(--berry)}
+.sound-panel{max-width:480px;margin:0 auto;padding:4px 14px 24px;display:flex;gap:16px;align-items:center;justify-content:center;font-size:15px;color:var(--fog)}
+.sound-toggle{border:0;background:none;text-decoration:underline;min-height:44px}.sound-panel label{display:flex;align-items:center;gap:8px}.sound-panel input{width:100px}
+
+/* Kết quả */
+.end-screen{display:grid;gap:18px;padding-bottom:10px}
+.result{text-align:center;margin:0 -14px}
+.result-art{height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.result-art img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.result h2{font-size:46px;margin-top:-22px;position:relative;color:var(--amber);padding:0 12px}.result-wolf h2{color:var(--berry-l)}
+.result-roles h3{font-size:26px;margin-bottom:12px}
+.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;margin-bottom:18px}
+.result-player{display:grid;justify-items:center;text-align:center;min-width:0}.result-player .mini-card{width:62px;height:84px;margin-bottom:4px}
+.result-player strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.result-player small{font-size:14px;color:var(--fog);line-height:1.15}
+.result-player.me .mini-card{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}
+.flip-done .card{animation-delay:-5s!important}
+
+/* Máy tính */
+@media (min-width:900px){
+ .app-home{max-width:none;padding:0}
+ .app-home .home{margin:0;display:grid;grid-template-columns:1.15fr 1fr;min-height:100dvh}
+ .app-home .home-scene{height:100dvh}.app-home .home-scene img{height:100%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent);mask-image:linear-gradient(90deg,#000 72%,transparent)}
+ .app-home .home-scene h1{top:33.333dvh;transform:translateY(-50%);font-size:min(12.600cqw,10.500dvh)}
+ .app-home .home-menu{align-self:center;margin:0 auto;width:min(440px,90%);padding:0 0 var(--dock)}
+ .app-room:has(.game-screen){max-width:1080px}
+ .game-screen{grid-template-columns:1.25fr 1fr;column-gap:32px;align-items:start;grid-auto-rows:min-content;padding-top:20px}
+ .game-screen>.phase,.game-screen>.turn-banner{grid-column:1/-1}
+ .game-screen>.village-board{grid-column:1;grid-row:2/span 12}
+ .game-screen:has(>.turn-banner)>.village-board{grid-row:3/span 12}
+ .game-screen>:not(.phase,.turn-banner,.village-board,.love-floating,.will-modal-overlay){grid-column:2}
+ .gridplayers{gap:16px 18px}
+ .app-room:has(.end-screen){max-width:1080px}
+ .end-screen{grid-template-columns:1fr 1.2fr;column-gap:40px;align-items:center;min-height:86dvh}
+ .result-art{height:52dvh}
+}
+@media (max-width:350px){.gridplayers{grid-template-columns:repeat(3,1fr)}.btn{font-size:16px;padding:8px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important}}
 /* Mọi dấu hiệu trên ô cửa đều nằm đè lên, không đẩy lệch lưới */
 .player>span{position:absolute;z-index:2}
-.lover-heart{left:-2px;top:26px;font-size:18px;line-height:1}
-.hypnotized-mark,.accused-mark{left:4px;right:4px;top:44px;background:var(--mist);color:var(--bone);font-size:12px;font-weight:700;border-radius:3px;line-height:18px;white-space:nowrap;overflow:hidden}
-.accused-mark{background:var(--berry)}
-.lynch-mark{right:-2px;top:44px;font-size:18px}
+.lover-heart{left:-2px;top:24px;font-size:17px;line-height:1}
+.hypnotized-mark,.accused-mark,.lynch-mark{font-size:13px;font-weight:700;border-radius:3px;line-height:18px;white-space:nowrap}
+.hypnotized-mark{left:4px;right:4px;bottom:46px;background:#6b4a6e;color:#fbeee0}
+.wolf-teammate .hypnotized-mark,.player.is-hypnotized .vote-prompt,.player.wolf-teammate .vote-prompt{bottom:66px}
+.accused-mark{left:4px;right:4px;top:28px;background:var(--berry);color:#fbeee0}
+.lynch-mark{right:-3px;top:4px;padding:0 7px;background:var(--bone);color:var(--ink)}
+.lynch-mark-kill{background:var(--berry);color:#fbeee0}
 .death-mark{inset:0 0 40px;display:grid;place-items:center;pointer-events:none}
 .death-mark img,.death-mark svg{max-width:80%;max-height:90%;fill:var(--berry)}

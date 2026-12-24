@@ -27,7 +27,9 @@ function unpauseRoom(r){if(!r.pausedRemaining)return;const callbacks={reveal:beg
 const ROLES={wolf:'Ma Sói',villager:'Dân làng',seer:'Tiên tri',witch:'Phù thủy',guard:'Bảo vệ',hunter:'Thợ săn',cupid:'Cupid',fool:'Thằng ngố',hypnotist:'Thôi miên'};
 const SPECIAL=['seer','witch','guard','hunter','cupid'];
 const NIGHT_ORDER=['cupid','guard','wolf','seer','hunter','witch','hypnotist'];
-const AVATARS=['explorer','scholar','knight','queen','king'];
+const AVATARS=['explorer','scholar','knight','queen','king','baker','smith','florist','monk','sailor','granny','minstrel'];
+// Người mới vào nhận nhân vật chưa ai dùng để 12 người không trùng hình
+const freeAvatar=r=>AVATARS.find(a=>!r.players.some(p=>p.avatar===a))||AVATARS[0];
 const DEFAULT={discussion:100,vote:30,night:15};
 const code=()=>randomBytes(3).toString('hex').toUpperCase();
 const clean=(s,n=30)=>String(s??'').trim().slice(0,n).replace(/[<>]/g,'');
@@ -213,10 +215,10 @@ io.on('connection',socket=>{
   while(rooms.has(r.code))r.code=code();
   r.players.push({id,name:playerName,socketId:socket.id,online:true,ready:true,alive:true,role:null,avatar:'explorer',isBot:false});
   const botNames=shuffle(['An','Bình','Chi','Dũng','Hà','Khoa','Linh','Minh','Nam','Phúc','Quân']);
-  botNames.forEach((name,i)=>r.players.push({id:randomUUID(),name,socketId:null,online:true,ready:true,alive:true,role:null,avatar:AVATARS[i%AVATARS.length],isBot:true}));
+  botNames.forEach((name,i)=>r.players.push({id:randomUUID(),name,socketId:null,online:true,ready:true,alive:true,role:null,avatar:AVATARS[(i+1)%AVATARS.length],isBot:true}));
   rooms.set(r.code,r);socket.join(r.code);socket.data={code:r.code,playerId:id};ack(cb,{ok:true,code:r.code,playerId:id});startGame(r);
  });
- socket.on('room:join',(data={},cb)=>{expireStaleLobbyRooms();let r=rooms.get(clean(data.code,8).toUpperCase());if(!r)return error(cb,'Không tìm thấy phòng.');if(r.phase!=='lobby')return error(cb,'Ván đã bắt đầu.');if(r.players.length>=r.settings.max)return error(cb,'Phòng đã đủ người.');let name=clean(data.playerName,18)||'Khách',id=randomUUID(),p={id,name,socketId:socket.id,online:true,ready:false,alive:true,role:null};r.players.push(p);socket.join(r.code);socket.data={code:r.code,playerId:id};system(r,`${name} đã vào phòng.`);ack(cb,{ok:true,code:r.code,playerId:id});emit(r)});
+ socket.on('room:join',(data={},cb)=>{expireStaleLobbyRooms();let r=rooms.get(clean(data.code,8).toUpperCase());if(!r)return error(cb,'Không tìm thấy phòng.');if(r.phase!=='lobby')return error(cb,'Ván đã bắt đầu.');if(r.players.length>=r.settings.max)return error(cb,'Phòng đã đủ người.');let name=clean(data.playerName,18)||'Khách',id=randomUUID(),p={id,name,socketId:socket.id,online:true,ready:false,alive:true,role:null,avatar:freeAvatar(r)};r.players.push(p);socket.join(r.code);socket.data={code:r.code,playerId:id};system(r,`${name} đã vào phòng.`);ack(cb,{ok:true,code:r.code,playerId:id});emit(r)});
  socket.on('room:resume',(data={},cb)=>{expireStaleLobbyRooms();let r=rooms.get(clean(data.code,8).toUpperCase()),p=r&&find(r,data.playerId);if(!p)return error(cb,'Phiên chơi không còn tồn tại.');if(p.online&&p.socketId!==socket.id)return error(cb,'Người chơi đang kết nối trên thiết bị khác.');p.socketId=socket.id;p.online=true;socket.join(r.code);socket.data={code:r.code,playerId:p.id};ack(cb,{ok:true});unpauseRoom(r);emit(r)});
  socket.on('room:kick',(data={},cb)=>{let x=authenticate(socket,cb);if(!x)return;let {r,p}=x;if(r.phase!=='lobby')return error(cb,'Chỉ được mời ra khỏi phòng khi đang chờ.');if(r.host!==p.id)return error(cb,'Chỉ chủ phòng được mời người chơi ra ngoài.');let target=find(r,data.playerId);if(!target||target.id===r.host)return error(cb,'Không thể chọn người chơi này.');const targetSocket=target.socketId?io.sockets.sockets.get(target.socketId):null;if(targetSocket){targetSocket.emit('room:kicked',{message:'Chủ phòng đã mời bạn ra khỏi phòng.'});targetSocket.leave(r.code);targetSocket.data={};}r.players=r.players.filter(q=>q.id!==target.id);system(r,`${target.name} đã được chủ phòng mời ra khỏi phòng.`);ack(cb,{ok:true});cleanup(r)});
  socket.on('room:add-bot',(_,cb)=>{
@@ -227,7 +229,7 @@ io.on('connection',socket=>{
   if(r.host!==p.id)return error(cb,'Chỉ chủ phòng mới được thêm máy.');
   if(r.players.length>=r.settings.max)return error(cb,`Phòng đã đủ ${r.settings.max} người.`);
   let botNumber=1;while(r.players.some(q=>q.name===`Máy ${botNumber}`))botNumber++;
-  const bot={id:randomUUID(),name:`Máy ${botNumber}`,socketId:null,online:true,ready:true,alive:true,role:null,avatar:AVATARS[(botNumber-1)%AVATARS.length],isBot:true};
+  const bot={id:randomUUID(),name:`Máy ${botNumber}`,socketId:null,online:true,ready:true,alive:true,role:null,avatar:freeAvatar(r),isBot:true};
   r.players.push(bot);system(r,`🤖 ${bot.name} đã tham gia phòng và sẵn sàng.`);
   ack(cb,{ok:true,name:bot.name,playerCount:r.players.length});emit(r);
  });
