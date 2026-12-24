@@ -2,7 +2,7 @@
    Chỉ đọc điều mà màn hình của chính người chơi đã hiện, nên không làm lộ vai trò của ai. */
 const DIR='/assets/long-tieng/';
 const ROLE_CALLS=['cupid','guard','wolf','seer','hunter','witch','hypnotist'];
-const CLIPS=['bat-dau','dem-1','dem-2','sang-co-nguoi-mat','sang-binh-yen','bo-phieu','khong-xet-xu','xet-xu','duoc-tha','bi-treo-co','thang-village','thang-wolf','thang-fool','thang-hypnotist',...ROLE_CALLS.map(k=>'goi-'+k)];
+const CLIPS=['bat-dau','dem-1','dem-2','sang-co-nguoi-mat','sang-dam-mau','sang-binh-yen','bo-phieu','khong-xet-xu','xet-xu','duoc-tha','bi-treo-co','thang-village','thang-wolf','thang-fool','thang-hypnotist',...ROLE_CALLS.map(k=>'goi-'+k)];
 const MODES=[['full','Đầy đủ'],['public','Không gọi vai'],['off','Tắt']];
 const saved=localStorage.getItem('wolf_voice_mode');
 let mode=MODES.some(([id])=>id===saved)?saved:'full';
@@ -71,7 +71,7 @@ export function narrate(prior,r){
   case 'night':{const verdict=verdictClip(prior,r),night=r.day===1?'dem-1':'dem-2';
    // Lượt hành động chỉ 15 giây: nếu đến lượt ngay thì lược bớt để kịp gọi vai.
    if(call)say(verdict||night,call);else say(verdict,night);break}
-  case 'discussion':{const died=prior.players.some(p=>p.alive&&!r.players.find(x=>x.id===p.id)?.alive);say(died?'sang-co-nguoi-mat':'sang-binh-yen');break}
+  case 'discussion':{const deaths=prior.players.filter(p=>p.alive&&!r.players.find(x=>x.id===p.id)?.alive).length;say(deaths>1?'sang-dam-mau':deaths?'sang-co-nguoi-mat':'sang-binh-yen');break}
   case 'vote':say('bo-phieu');break;
   case 'lynch':say('xet-xu');break;
   case 'ended':say(winnerClip(r));break;

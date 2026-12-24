@@ -16,6 +16,7 @@ Muốn thay giọng, chỉ cần thu lại đúng câu và ghi đè file cùng t
 | goi-witch | Phù thủy ơi, dậy đi. Bạn sẽ cứu người, hay dùng thuốc độc? |
 | goi-hypnotist | Thôi miên ơi, dậy đi. Ai sẽ rơi vào cơn mê đêm nay? |
 | sang-co-nguoi-mat | Trời sáng rồi. Đêm qua, có người đã không qua khỏi. Cả làng hãy cùng thảo luận. |
+| sang-dam-mau | Trời sáng rồi. Đêm qua là một đêm đẫm máu. Cả làng hãy cùng thảo luận. |
 | sang-binh-yen | Trời sáng rồi. Đêm qua là một đêm bình yên. Cả làng hãy cùng thảo luận. |
 | bo-phieu | Đã đến giờ bỏ phiếu. Bạn nghi ngờ ai là Sói? |
 | khong-xet-xu | Không ai bị đưa ra xét xử. |
@@ -31,5 +32,5 @@ Câu `goi-*` chỉ phát trên máy của người giữ vai đó. Game không b
 nên đọc to cho mọi người sẽ làm lộ vai nào đã bị loại.
 
 Giọng đọc tạo miễn phí tại Google AI Studio (https://aistudio.google.com/generate-speech, không gắn API key):
-model Gemini 3.8 Flash TTS, giọng Charon, phong cách "Native Vietnamese storyteller, deep, mysterious, slow and dramatic".
-Cả 21 câu được đọc trong một lần, cách nhau bằng `<long pause>`, rồi cắt ra từng file.
+model Gemini 3.8 Flash TTS, giọng nữ Gacrux, phong cách "Native Vietnamese female game narrator, brisk fast pace, lively and mysterious".
+Cả 22 câu được đọc trong một lần, cách nhau bằng `<long pause>`, rồi cắt ra từng file.
