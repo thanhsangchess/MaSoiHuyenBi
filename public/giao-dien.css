@@ -261,7 +261,7 @@ body.is-day{background:linear-gradient(#5d8a83,#2c5654 320px,#1c4142 700px) no-r
  .end-screen{grid-template-columns:1fr 1.2fr;column-gap:40px;align-items:center;min-height:86dvh}
  .result-art{height:52dvh}
 }
-@media (max-width:379px){.player>.hypnotized-mark{font-size:12px;gap:2px}.hypno-icon{width:12px;height:12px}}
+@media (max-width:430px){.player>.hypnotized-mark{font-size:12px;gap:2px}.hypno-icon{width:12px;height:12px}}
 @media (max-width:350px){.gridplayers{grid-template-columns:repeat(3,1fr)}.btn{font-size:16px;padding:8px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important}}
 /* Mọi dấu hiệu trên ô cửa đều nằm đè lên, không đẩy lệch lưới */
