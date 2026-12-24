@@ -212,6 +212,7 @@ body.is-day{background:linear-gradient(#5d8a83,#2c5654 320px,#1c4142 700px) no-r
 .love-log{max-height:200px;overflow:auto;display:grid;gap:8px;margin-top:10px}.love-message{background:var(--teal);border-radius:6px;padding:6px 10px;justify-self:start}.love-message.mine{justify-self:end;background:var(--berry)}
 .sound-panel{max-width:480px;margin:0 auto;padding:4px 14px 24px;display:flex;gap:16px;align-items:center;justify-content:center;font-size:15px;color:var(--fog)}
 .sound-toggle{border:0;background:none;text-decoration:underline;min-height:44px}.sound-panel label{display:flex;align-items:center;gap:8px}.sound-panel input{width:100px}
+.sound-panel{flex-wrap:wrap}.sound-panel label{white-space:nowrap}.sound-panel select{min-height:44px;padding:0 10px;border:1px solid currentColor;border-radius:8px;background:var(--night,#0a1a1c);color:inherit;font:inherit}
 
 /* Kết quả */
 .end-screen{display:grid;gap:18px;padding-bottom:10px}
