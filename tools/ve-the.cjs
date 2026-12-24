@@ -139,16 +139,9 @@ hypnotist:()=>{let sp='';for(let k=0;k<6;k++){const a0=k*Math.PI/3;const pt=(r,a
  `<path d="M214,300 L150,362" stroke="${C.amber}" stroke-width="3"/><circle cx="146" cy="372" r="46" fill="${C.amber}" opacity=".2"/><circle cx="146" cy="374" r="30" fill="${C.amber}"/><circle cx="146" cy="374" r="23" fill="${C.boneL}"/><path d="M146,374 V358 M146,374 L157,380" stroke="${C.ink}" stroke-width="3.500" stroke-linecap="round"/><circle cx="146" cy="342" r="5" fill="${X.amberD}"/>`+hand(218,296,-1,'gia'))}
 };
 
-// ---- Khung chữ nhật (border-image 9 mảnh) và phông nền sau nhân vật ----
 fs.mkdirSync(out,{recursive:true});
-const khung=(g,g2,in_)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90" width="90" height="90"><path fill="none" stroke="${in_}" stroke-width="7" d="M12,5 H78 Q78,12 85,12 V78 Q78,78 78,85 H12 Q12,78 5,78 V12 Q12,12 12,5 Z"/><path fill="none" stroke="${g}" stroke-width="3" d="M13,3 H77 Q77,13 87,13 V77 Q77,77 77,87 H13 Q13,77 3,77 V13 Q13,13 13,3 Z"/><path fill="none" stroke="${g2}" stroke-width="1.200" d="M17,8 H73 Q74,16 82,17 V73 Q74,74 73,82 H17 Q16,74 8,73 V17 Q16,16 17,8 Z"/>${[[6,6],[84,6],[6,84],[84,84]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.800" fill="${g}"/>`).join('')}</svg>`;
 // Vòng xoáy thôi miên xoay sau lưng nhân vật
 const xoay=()=>{let g='';for(let k=0;k<5;k++){const a0=k*2*Math.PI/5,A=[],B=[];const q=(r,a)=>(100+r*Math.cos(a)).toFixed(1)+','+(100+r*Math.sin(a)).toFixed(1);for(let i=0;i<=26;i++){const r=i*4;A.push(q(r,a0+i*.17));B.unshift(q(r,a0+i*.17+.63))}g+=p('#c79be8','M'+A.concat(B).join(' L')+' Z')}return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#3d1f55"/>${g}</svg>`};
 fs.writeFileSync(out+'/xoay.svg',xoay());
-const K={mien:['#c79be8','#7d4fa3','#24102f'],vang:['#d9ae62','#8c6a35',C.ink],nga:['#fff3d0','#e8a33d',C.ink],do:['#d8505a','#8f2a38','#2a0d14'],chon:['#ffc961','#fff3d0','#5c3a0c']};
-for(const k in K)fs.writeFileSync(`${out}/khung-${k}.svg`,khung(...K[k]));
-const nen=(day)=>{const W=300,H=260;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x2="0" y2="1">${day?'<stop stop-color="#8fc0bd"/><stop offset="1" stop-color="#f3e3b8"/>':`<stop stop-color="#123236"/><stop offset="1" stop-color="#3f7a74"/>`}</linearGradient><radialGradient id="h"><stop offset=".55" stop-color="${day?'#fff6d8':C.bone}" stop-opacity=".55"/><stop offset="1" stop-color="${C.bone}" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/><circle cx="150" cy="118" r="150" fill="url(#h)"/><circle cx="150" cy="118" r="98" fill="${day?'#fdf0c4':C.bone}"/>${forest(-10,310,268,90,150,24,day?'#6fa39a':'#24524f',13,[78,222])}${forest(-10,310,276,60,110,26,day?'#3f7a70':'#122e30',37,[70,230])}</svg>`};
-fs.writeFileSync(out+'/nen-dem.svg',nen(0));fs.writeFileSync(out+'/nen-ngay.svg',nen(1));
-fs.mkdirSync(out,{recursive:true});
 fs.writeFileSync(out+'/wolf.svg',wolf());fs.writeFileSync(out+'/mat-sau.svg',back());fs.writeFileSync(out+'/lang-dem.svg',village());
 for(const k in cards)fs.writeFileSync(`${out}/${k}.svg`,cards[k]());
