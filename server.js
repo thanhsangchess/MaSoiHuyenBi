@@ -27,7 +27,7 @@ function unpauseRoom(r){if(!r.pausedRemaining)return;const callbacks={reveal:beg
 const ROLES={wolf:'Ma Sói',villager:'Dân làng',seer:'Tiên tri',witch:'Phù thủy',guard:'Bảo vệ',hunter:'Thợ săn',cupid:'Cupid',fool:'Thằng ngố',hypnotist:'Thôi miên'};
 const SPECIAL=['seer','witch','guard','hunter','cupid'];
 const NIGHT_ORDER=['cupid','guard','wolf','seer','hunter','witch','hypnotist'];
-const AVATARS=['explorer','scholar','knight','queen','king','aodai-boy','aodai-girl','chef','farmer','pirate','ninja','monk'];
+const AVATARS=['explorer','scholar','knight','queen','king','aodai-boy','aodai-girl','chef','farmer','pirate','ninja','elf'];
 // Hình mặc định khi mới vào: nhân vật đang ít người dùng nhất. Người chơi được đổi tự do, trùng nhau cũng được
 const freeAvatar=r=>{const used=a=>r.players.filter(p=>p.avatar===a).length;return AVATARS.reduce((best,a)=>used(a)<used(best)?a:best)};
 const DEFAULT={discussion:100,vote:30,night:15};
