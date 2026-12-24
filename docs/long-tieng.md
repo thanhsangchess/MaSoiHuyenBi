@@ -34,3 +34,4 @@ nên đọc to cho mọi người sẽ làm lộ vai nào đã bị loại.
 Giọng đọc tạo miễn phí tại Google AI Studio (https://aistudio.google.com/generate-speech, không gắn API key):
 model Gemini 3.8 Flash TTS, giọng nữ Gacrux, phong cách "Native Vietnamese female game narrator, brisk fast pace, lively and mysterious".
 Cả 22 câu được đọc trong một lần, cách nhau bằng `<long pause>`, rồi cắt ra từng file.
+Sau khi cắt, tăng tốc 1,15 lần (giữ nguyên cao độ) và rút mỗi khoảng nghỉ trong câu còn khoảng 0,2 giây.
