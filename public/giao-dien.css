@@ -123,7 +123,7 @@ p{margin:0}
 .heading,.row{display:flex;align-items:center;gap:10px}.heading{justify-content:space-between}.between{justify-content:space-between}
 .heading h3{margin:0}.heading{margin-bottom:12px}
 .badge,.pill,.muted,.hint{color:var(--fog)}
-.hint{font-size:16px}.divider{border:0;border-top:2px solid var(--teal);margin:16px 0}
+.hint{font-size:16px}.chat+.hint{margin-top:12px}.divider{border:0;border-top:2px solid var(--teal);margin:16px 0}
 .panel>.btn.full{margin-top:16px}
 .stack{display:grid;gap:10px}.grow{flex:1;min-width:0}
 .field{margin-bottom:14px}.field label{display:block;font-weight:700;margin-bottom:5px}
@@ -251,8 +251,8 @@ body.is-day{background:linear-gradient(#5d8a83,#2c5654 320px,#1c4142 700px) no-r
 .lover-heart{left:-2px;top:24px;font-size:17px;line-height:1}
 .hypnotized-mark,.accused-mark,.lynch-mark{font-size:13px;font-weight:700;border-radius:3px;line-height:18px;white-space:nowrap}
 .hypnotized-mark{left:4px;right:4px;bottom:46px;background:#6b4a6e;color:#fbeee0}
-.wolf-teammate .hypnotized-mark,.player.is-hypnotized .vote-prompt,.player.wolf-teammate .vote-prompt{bottom:66px}
-.accused-mark{left:4px;right:4px;top:28px;background:var(--berry);color:#fbeee0}
+.wolf-teammate .hypnotized-mark,.accused-mark~.hypnotized-mark,.player.is-hypnotized .vote-prompt,.player.wolf-teammate .vote-prompt{bottom:66px}
+.accused-mark{left:4px;right:4px;bottom:46px;background:var(--berry);color:#fbeee0}
 .lynch-mark{right:-3px;top:4px;padding:0 7px;background:var(--bone);color:var(--ink)}
 .lynch-mark-kill{background:var(--berry);color:#fbeee0}
 .death-mark{inset:0 0 40px;display:grid;place-items:center;pointer-events:none}
