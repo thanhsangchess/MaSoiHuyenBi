@@ -35,7 +35,7 @@ Cho điện thoại và máy tính cùng mạng Wi-Fi, tìm IP nội bộ của 
 - `server.js`: Máy chủ Express/Socket.IO, phân vai, quản trò, luật cơ bản và quản lý phòng.
 - `public/index.html`: Điểm vào website.
 - `public/giao-dien.css`: Giao diện responsive mobile-first.
-- `tools/ve-the.cjs`: Sinh hình thẻ vai trò và nhân vật (SVG) vào `public/assets/`. Sửa hình thì sửa tệp này rồi chạy `node tools/ve-the.cjs`.
+- `tools/ve-the.cjs`: Sinh hình thẻ vai trò và vòng xoáy thôi miên (SVG) vào `public/assets/`. Sửa hình thì sửa tệp này rồi chạy `node tools/ve-the.cjs`.
 - `public/app.js`: Giao diện 10 màn hình, hành động, chat, kết nối lại.
 - `public/manifest.webmanifest`: Metadata PWA.
 
