@@ -76,29 +76,33 @@ p{margin:0}
 .turn-banner{display:flex;gap:12px;align-items:center;background:var(--pine);border-radius:8px;padding:8px 12px 8px 8px;color:var(--fog)}
 .turn-active{background:var(--berry);color:#fbeee0}
 .turn-banner strong{display:block;font:600 23px/1.1 var(--title)}
-.turn-banner small{font-size:16px;line-height:1.25;display:block}
+.turn-banner small{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;line-height:1.25;display:block}
 .turn-emblem{flex:none;width:46px;height:58px;border-radius:5px;overflow:hidden;border:2px solid var(--bone);background:var(--teal);display:grid;place-items:center}
 .turn-emblem img{width:150%;margin-left:-25%;margin-top:-16%;display:block;align-self:start}
 .village-board.panel{background:none;padding:0;margin:0}
 .village-board .heading,.village-board>.hint{display:none}
 .village-vote-announcement{background:var(--bone);color:var(--ink);font-weight:700;border-radius:8px;padding:10px 12px;margin-bottom:12px;text-align:center}
-.gridplayers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
-.player{position:relative;border:0;background:none;padding:0;min-width:0;text-align:center;display:block;color:var(--bone)}
-.player .avatar{position:relative;aspect-ratio:1/1.080;border-radius:50% 50% 5px 5px/42% 42% 5px 5px;overflow:hidden;border:4px solid var(--teal);background:radial-gradient(circle at 50% 55%,#fbe3ac,#f0b95a 70%)}
-.player .avatar::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 14px rgba(94,45,6,.55);border-radius:inherit}
-.character-portrait{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block;padding-top:5%}
-.player-visible-name{display:block;font-size:17px;line-height:1.15;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.player small{display:block;font-size:14px;line-height:1.1;color:var(--fog)}
-.player-number{position:absolute;z-index:2;left:-2px;top:-2px;min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:var(--fog);font-size:14px;font-weight:700;line-height:22px}
-.player.me .avatar{border-color:var(--bone)}
-.wolf-teammate .avatar{border-color:var(--berry)}
-.wolf-mate-mark{position:absolute;z-index:2;left:4px;right:4px;bottom:46px;background:var(--berry);color:#fbeee0;font-size:13px;font-weight:700;border-radius:3px;line-height:18px}
-.will-book-btn{position:absolute;z-index:3;right:-4px;top:-4px;width:28px;height:28px;border-radius:50%;background:var(--bone);display:grid;place-items:center;font-size:14px;cursor:pointer}
-.vote-prompt{display:none}
-.player.selected .avatar{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber),0 0 22px rgba(232,163,61,.6)}
-.player.selected .vote-prompt{display:block;position:absolute;z-index:2;left:0;right:0;bottom:46px;margin:auto;width:max-content;background:var(--amber);color:var(--ink);font-size:13px;font-weight:700;border-radius:3px;padding:0 8px;line-height:18px}
-.player.eliminated .avatar{background:var(--pine);filter:grayscale(1) brightness(.5)}
-.vote-numbers{position:absolute;z-index:3;right:-4px;top:22px;background:var(--bone);color:var(--berry);font-size:13px;font-weight:700;border-radius:3px;padding:0 5px}
+.gridplayers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* Khung nhân vật chữ nhật: viền vàng 9 mảnh, bảng tên nằm trong khung */
+.player{position:relative;border:0;background:none;padding:0;min-width:0;color:var(--bone);display:flex;flex-direction:column;aspect-ratio:1/1.1;text-align:center;font-size:inherit}
+.player::after{content:"";position:absolute;inset:0;border:15px solid transparent;border-image:url(/assets/the/khung-vang.svg) 15 stretch;pointer-events:none}
+.player .avatar{position:absolute;inset:4px;overflow:hidden;border-radius:7px;background:url(/assets/the/nen-dem.svg) 50% 30%/cover}
+.character-portrait{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;height:calc(100% - 38px);width:92%;object-fit:contain;object-position:50% 100%;display:block}
+.player-visible-name{margin-top:auto;position:relative;z-index:1;margin-inline:5px;padding:3px 6px 0;background:#0c2123;font-size:17px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player small,.player>.vote-prompt{position:relative;z-index:1;display:block;margin:0 5px 5px;padding:0 4px 4px;background:#0c2123;border-radius:0 0 5px 5px;font-size:13px;line-height:1.1;color:var(--fog);white-space:nowrap}
+.player.vote-target small{display:none}
+.player>.vote-prompt{color:var(--amber);font-weight:700}
+.player-number{position:absolute;z-index:3;left:5px;top:5px;min-width:24px;height:22px;border-radius:5px 0 7px 0;background:#0c2123;color:#f1cd86;font-size:15px;font-weight:700;line-height:22px}
+.player.me::after{border-image-source:url(/assets/the/khung-nga.svg)}
+.wolf-teammate::after{border-image-source:url(/assets/the/khung-do.svg)}
+.player.selected{box-shadow:0 0 20px 2px rgba(255,201,97,.55);border-radius:10px}
+.player.selected::after{border-image-source:url(/assets/the/khung-chon.svg)}
+.player.selected .player-visible-name,.player.selected>.vote-prompt{background:var(--amber);color:var(--ink)}
+.wolf-mate-mark{left:6px;right:6px;bottom:42px;background:var(--berry);color:#fbeee0;font-size:13px;font-weight:700;border-radius:3px;line-height:18px}
+.will-book-btn{right:3px;top:3px;width:28px;height:28px;border-radius:5px;background:var(--bone);display:grid;place-items:center;font-size:15px;cursor:pointer}
+.player.eliminated .avatar{filter:grayscale(1) brightness(.5)}
+.player.eliminated .player-visible-name{color:var(--fog)}
+.vote-numbers{right:5px;top:34px;background:var(--bone);color:var(--berry);font-size:14px;font-weight:700;border-radius:3px;padding:0 6px;line-height:18px}
 .wolf-team-strip,.village-role-strip{display:none}
 .game-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--teal)}
 .game-tabs button{border:0;background:none;min-height:44px;color:var(--fog);font-weight:700;border-bottom:3px solid transparent;margin-bottom:-2px}
@@ -150,12 +154,17 @@ input[type=checkbox]{accent-color:var(--amber);flex:none}input[type=range]{accen
 .lobby-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--teal);margin-bottom:14px}
 .lobby-tabs button{border:0;background:none;min-height:44px;color:var(--fog);font-weight:700;border-bottom:3px solid transparent;margin-bottom:-2px}
 .lobby-tabs .active{color:var(--amber);border-color:var(--amber)}
-.kickbtn{border:0;background:none;color:var(--berry-l);font-size:15px;text-decoration:underline;min-height:32px;padding:0 6px}
-.avatar-picker{margin:4px 0 16px}.avatar-picker h3{font-size:24px;margin-bottom:8px}
-.avatar-options{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.avatar-option{border:3px solid var(--teal);border-radius:6px;padding:4px 0 0;overflow:hidden;background:radial-gradient(circle at 50% 55%,#fbe3ac,#f0b95a 70%)}
-.avatar-option img{display:block;width:100%}
-.avatar-option.active{border-color:var(--bone);box-shadow:0 0 0 3px var(--amber)}
+.kickbtn{position:absolute;z-index:3;right:5px;top:5px;width:30px;height:30px;padding:0;border:0;border-radius:0 5px 0 7px;background:var(--berry);color:#fbeee0;font-size:15px;font-weight:700}
+.avatar-picker{margin:4px 0 16px}.avatar-picker h3{font-size:26px;margin-bottom:10px}
+.avatar-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.avatar-option{position:relative;border:0;padding:4px 4px 6px;background:none;display:flex;flex-direction:column;min-width:0}
+.avatar-option::after{content:"";position:absolute;inset:0;border:12px solid transparent;border-image:url(/assets/the/khung-vang.svg) 15 stretch;pointer-events:none}
+.avatar-option .face{display:block;aspect-ratio:1/.94;overflow:hidden;border-radius:6px 6px 0 0;background:url(/assets/the/nen-dem.svg) 50% 30%/cover}
+.avatar-option img{display:block;width:96%;height:94%;object-fit:contain;object-position:50% 100%;margin:6% auto 0}
+.avatar-option small{background:#0c2123;font-size:15px;line-height:1.05;padding:4px 3px 6px;border-radius:0 0 5px 5px;flex:1;display:grid;place-items:center}
+.avatar-option.active::after{border-image-source:url(/assets/the/khung-chon.svg)}
+.avatar-option.active{box-shadow:0 0 18px rgba(255,201,97,.5);border-radius:10px}
+.avatar-option.active small{background:var(--amber);color:var(--ink);font-weight:700}
 .mini-card{display:block;width:40px;height:56px;border:2px solid var(--bone);border-radius:5px;overflow:hidden;flex:none}
 .mini-card img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 .role-count-grid{display:grid;gap:8px;margin:12px 0}.role-count{display:flex;align-items:center;gap:12px;font-size:18px}.role-count strong{margin-left:auto;color:var(--amber)}
@@ -165,15 +174,26 @@ input[type=checkbox]{accent-color:var(--amber);flex:none}input[type=range]{accen
 .message{overflow-wrap:anywhere}.message.system{color:var(--fog);font-size:16px}.message strong{color:var(--amber)}
 .composer{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}.composer .btn{min-height:50px;background:var(--amber);color:var(--ink)}
 
-/* Ban ngày: trời hửng, cửa sổ tắt đèn */
+/* Thôi miên: vòng xoáy tím xoay sau lưng, nhân vật lắc lư, khung tím sáng nhịp nhàng */
+.hypno-spin{position:absolute;left:50%;top:38%;width:190%;aspect-ratio:1;margin:-95% 0 0 -95%;background:url(/assets/the/xoay.svg) 50%/100%;animation:xoay 9s linear infinite}
+.player.is-hypnotized:not(.eliminated)::after{border-image-source:url(/assets/the/khung-mien.svg)}
+.player.is-hypnotized:not(.eliminated)::before{content:"";position:absolute;inset:2px;border-radius:10px;box-shadow:0 0 16px 3px rgba(178,112,232,.75);animation:nhip 3s ease-in-out infinite}
+.player.is-hypnotized:not(.eliminated) .character-portrait{animation:laclu 3s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 0 5px rgba(36,16,47,.8))}
+.player.is-hypnotized.selected:not(.eliminated)::after{border-image-source:url(/assets/the/khung-chon.svg)}
+.player>.hypnotized-mark{display:flex;align-items:center;justify-content:center;gap:4px;left:4px;right:4px;height:21px;background:linear-gradient(90deg,#4a2168,#7b3fa8,#4a2168);color:#fff;font-size:14px;border-radius:0;border-block:1px solid #c79be8}
+.village-grid .player.is-hypnotized:not(.eliminated) .character-portrait,.village-grid .wolf-teammate .character-portrait{bottom:50px;height:calc(100% - 52px)}
+.hypno-icon{flex:none;width:17px;height:17px;border-radius:50%;background:url(/assets/the/xoay.svg) 50%/100%;box-shadow:0 0 0 1px #f3e6fb;animation:xoay 4s linear infinite}
+.hypno-note{position:relative;display:flex;align-items:center;gap:12px;background:#3d1f55;color:#f3e6fb;border-radius:8px;padding:8px 12px}
+.hypno-note strong{display:block}.hypno-note .hypno-spin{position:static;width:44px;margin:0;flex:none;border-radius:50%}
+@keyframes xoay{to{transform:rotate(1turn)}}
+@keyframes nhip{50%{opacity:.35}}
+@keyframes laclu{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}
+
+/* Ban ngày: trời hửng, phông nền sáng */
 body.is-day{background:linear-gradient(#5d8a83,#2c5654 320px,#1c4142 700px) no-repeat #1c4142;min-height:100dvh}
 .is-day{--teal:#17383a;--fog:#c4dad1}
-.is-day .player .avatar{background:linear-gradient(#e9efdf,#b9d2c4);border-color:var(--bone)}
-.is-day .player .avatar::after{box-shadow:inset 0 0 10px rgba(20,60,58,.3)}
-.is-day .player.me .avatar{border-color:var(--amber)}
-.is-day .wolf-teammate .avatar{border-color:var(--berry)}
+.is-day .player .avatar{background-image:url(/assets/the/nen-ngay.svg)}
 .is-day .clock{color:#ffd68a}
-.is-day .player.eliminated .avatar{background:var(--pine)}
 
 /* Hành động */
 .role-potions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -191,7 +211,7 @@ body.is-day{background:linear-gradient(#5d8a83,#2c5654 320px,#1c4142 700px) no-r
 .lynch-panel{margin:0;text-align:center}.lynch-panel h3{font-size:28px}
 .lynch-vote-layout{display:grid;grid-template-columns:1fr 110px 1fr;gap:12px;align-items:end}
 .lynch-vote-count{font:700 46px/1 var(--title);margin-bottom:8px}
-.lynch-vote-avatar{height:112px;border-radius:50% 50% 5px 5px/42% 42% 5px 5px;overflow:hidden;border:4px solid var(--berry);background:linear-gradient(#e9efdf,#b9d2c4)}
+.lynch-vote-avatar{position:relative;height:118px;overflow:hidden;border:4px solid var(--berry);border-radius:8px;background:url(/assets/the/nen-ngay.svg) 50% 30%/cover}.lynch-vote-avatar .character-portrait{bottom:0;height:94%}
 .lynch-vote-name{font-weight:700;margin-top:4px}
 .lynch-choice{display:grid;place-items:center;width:100%;min-height:52px;border:0;border-radius:6px;font-weight:700;font-size:18px;background:var(--mist);color:#fff}
 .lynch-kill{background:var(--berry)}.lynch-choice.active{box-shadow:0 0 0 3px var(--amber)}.lynch-choice.readonly{opacity:.6}
@@ -239,21 +259,22 @@ body.is-day{background:linear-gradient(#5d8a83,#2c5654 320px,#1c4142 700px) no-r
  .game-screen>.village-board{grid-column:1;grid-row:2/span 12}
  .game-screen:has(>.turn-banner)>.village-board{grid-row:3/span 12}
  .game-screen>:not(.phase,.turn-banner,.village-board,.love-floating,.will-modal-overlay){grid-column:2}
- .gridplayers{gap:16px 18px}
+ .gridplayers{gap:12px}.village-grid{grid-template-columns:repeat(4,1fr)}
  .app-room:has(.end-screen){max-width:1080px}
  .end-screen{grid-template-columns:1fr 1.2fr;column-gap:40px;align-items:center;min-height:86dvh}
  .result-art{height:52dvh}
 }
-@media (max-width:350px){.gridplayers{grid-template-columns:repeat(3,1fr)}.btn{font-size:16px;padding:8px}}
+@media (max-width:374px){.player>.hypnotized-mark{font-size:13px;gap:3px}.hypno-icon{width:14px;height:14px}}
+@media (max-width:350px){.player-visible-name{font-size:15px}.btn{font-size:16px;padding:8px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important}}
-/* Mọi dấu hiệu trên ô cửa đều nằm đè lên, không đẩy lệch lưới */
-.player>span{position:absolute;z-index:2}
-.lover-heart{left:-2px;top:24px;font-size:17px;line-height:1}
+/* Dấu hiệu đè lên khung, không đẩy lệch lưới */
+.player>span:not(.vote-prompt){position:absolute;z-index:2}
+.lover-heart{left:5px;top:30px;font-size:19px;line-height:1}
 .hypnotized-mark,.accused-mark,.lynch-mark{font-size:13px;font-weight:700;border-radius:3px;line-height:18px;white-space:nowrap}
-.hypnotized-mark{left:4px;right:4px;bottom:46px;background:#6b4a6e;color:#fbeee0}
-.wolf-teammate .hypnotized-mark,.accused-mark~.hypnotized-mark,.player.is-hypnotized .vote-prompt,.player.wolf-teammate .vote-prompt{bottom:66px}
-.accused-mark{left:4px;right:4px;bottom:46px;background:var(--berry);color:#fbeee0}
-.lynch-mark{right:-3px;top:4px;padding:0 7px;background:var(--bone);color:var(--ink)}
+.hypnotized-mark,.accused-mark{left:6px;right:6px;bottom:41px;background:#5a2d7c;color:#f3e6fb}
+.accused-mark{background:var(--berry)}
+.wolf-teammate .hypnotized-mark,.accused-mark~.hypnotized-mark{bottom:62px}
+.lynch-mark{right:5px;top:55px;padding:0 7px;background:var(--bone);color:var(--ink)}
 .lynch-mark-kill{background:var(--berry);color:#fbeee0}
-.death-mark{inset:0 0 40px;display:grid;place-items:center;pointer-events:none}
+.death-mark{inset:6px 6px 40px;display:grid;place-items:center;pointer-events:none}
 .death-mark img,.death-mark svg{max-width:80%;max-height:90%;fill:var(--berry)}
