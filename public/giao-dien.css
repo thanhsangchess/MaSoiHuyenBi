@@ -114,3 +114,11 @@ p{margin:0}
 .sound-panel{display:none}
 #toast{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:80px;background:var(--bone);color:var(--ink);padding:10px 16px;border-radius:6px;font-weight:700}#toast:empty,#toast:not(.show){display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important}}
+/* Mọi dấu hiệu trên ô cửa đều nằm đè lên, không đẩy lệch lưới */
+.player>span{position:absolute;z-index:2}
+.lover-heart{left:-2px;top:26px;font-size:18px;line-height:1}
+.hypnotized-mark,.accused-mark{left:4px;right:4px;top:44px;background:var(--mist);color:var(--bone);font-size:12px;font-weight:700;border-radius:3px;line-height:18px;white-space:nowrap;overflow:hidden}
+.accused-mark{background:var(--berry)}
+.lynch-mark{right:-2px;top:44px;font-size:18px}
+.death-mark{inset:0 0 40px;display:grid;place-items:center;pointer-events:none}
+.death-mark img,.death-mark svg{max-width:80%;max-height:90%;fill:var(--berry)}
